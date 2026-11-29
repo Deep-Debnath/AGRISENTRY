@@ -1,0 +1,11 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #1f6b43;
+  --color-cream: #f5f3ec;
+  --color-warn: #b9540f;
+}
+
+body {
+  @apply bg-cream text-gray-900;
+}

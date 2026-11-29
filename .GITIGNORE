@@ -1,0 +1,42 @@
+# Python & Virtual Environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Environment Variables (Secrets)
+.env
+**/.env
+
+# Frontend (Node / Next.js / React)
+node_modules/
+.next/
+dist/
+build/
+
+# OS & Editor files
+.DS_Store
+.vscode/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Node
+node_modules/
+dist/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
