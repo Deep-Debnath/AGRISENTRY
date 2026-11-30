@@ -1,4 +1,7 @@
+
 import { BrowserRouter, Route, Routes } from 'react-router'
+import { useEffect } from 'react'
+
 import Layout from './components/Layout'
 import Home from './pages/Home'
 import Control from './pages/Control'
@@ -8,7 +11,19 @@ import Monitor from './pages/Monitor'
 import Analytics from './pages/Analytics'
 import Ask from './pages/Ask'
 
+import api from './services/api'
+
 export default function App() {
+  useEffect(() => {
+    api.get('/health')
+      .then((response) => {
+        console.log('AGRISENTRY Backend Connected:', response.data)
+      })
+      .catch((error) => {
+        console.error('Backend Connection Failed:', error)
+      })
+  }, [])
+
   return (
     <BrowserRouter>
       <Routes>

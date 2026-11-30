@@ -8,7 +8,6 @@ const activity = [
 const conditions = [
   ['TEMP', '27°C', ''],
   ['HUMIDITY', '82%', ''],
-  ['RAIN', '12 mm', 'Next 48 h'],
 ]
 const findings = [
   ['Tomato · North plot', 'Early blight suspected', 'Today'],
