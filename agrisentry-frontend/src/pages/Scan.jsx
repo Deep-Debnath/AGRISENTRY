@@ -10,6 +10,7 @@ export default function Scan() {
   const [preview, setPreview] = useState(null);
   const [crop, setCrop] = useState("tomato");
   const [location, setLocation] = useState("Kolkata, West Bengal");
+  const [language, setLanguage] = useState("bengali");
   const [question, setQuestion] = useState(
     "Please examine this crop and identify possible diseases.",
   );
@@ -83,7 +84,7 @@ export default function Scan() {
         `/api/scans/${scanId}/diagnose`,
         {
           question,
-          language: "Bengali",
+          language: language,
         },
       );
 
@@ -177,6 +178,15 @@ export default function Scan() {
               value={question}
               onChange={(e) => setQuestion(e.target.value)}
               rows={3}
+              className="mt-2 w-full rounded-xl border border-gray-300 p-3"
+            />
+          </label>
+          <label className="block text-sm font-semibold">
+            choose your language
+            <textarea
+              value={language}
+              onChange={(e) => setLanguage(e.target.value)}
+              rows={1}
               className="mt-2 w-full rounded-xl border border-gray-300 p-3"
             />
           </label>

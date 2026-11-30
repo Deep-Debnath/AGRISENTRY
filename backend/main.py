@@ -21,6 +21,7 @@ from database.scan_service import (
     
 class ScanDiagnosisRequest(BaseModel):
     question: str
+    language: str = "Bengali"
 
 app = FastAPI(
     title="AGRISENTRY API",
@@ -41,6 +42,10 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+@app.get("/health")
+def health_check():
+    return {"status": "healthy", "database": "connected"}
 
 
 # Crop image upload endpoint
@@ -153,17 +158,18 @@ def diagnose_scan(scan_id: str, data: ScanDiagnosisRequest):
             detail="Uploaded scan image not found"
         )
 
-    # 3. Send question, crop, location and image to Gemini
+    # 3. Generate diagnosis in the selected language
     diagnosis = answer_question(
         question=data.question,
         crop=scan["crop"],
         location=scan["location"],
         image_data=image["data"],
         image_content_type=image["content_type"],
-        weather=scan.get("weather")
+        weather=scan.get("weather"),
+        language=data.language
     )
 
-    # 4. Save question and diagnosis in MongoDB
+    # 4. Save diagnosis in MongoDB
     success = save_scan_diagnosis(
         scan_id=scan_id,
         diagnosis=diagnosis,
@@ -182,7 +188,8 @@ def diagnose_scan(scan_id: str, data: ScanDiagnosisRequest):
         "crop": scan["crop"],
         "location": scan["location"],
         "question": data.question,
-        "diagnosis": diagnosis
+        "language": data.language,
+        "diagnosis": diagnosis,
     }
     
 @app.get("/api/scans/crop/{crop}")

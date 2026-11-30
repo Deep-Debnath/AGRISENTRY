@@ -10,7 +10,8 @@ def answer_question(
     location=None,
     image_data=None,
     image_content_type=None,
-    weather=None
+    weather=None,
+    language="Bengali"
 ):
 
     # 1. Retrieve relevant agricultural information
@@ -68,6 +69,8 @@ agricultural assistant.
 
 Your job is to help farmers understand crop problems
 and take practical next steps.
+
+Respond in this language: {language}
 
 FARMER'S QUESTION:
 {question}
