@@ -1,0 +1,22 @@
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>AgriSentry Rover</title>
+<style>
+body{font-family:system-ui;background:#101a16;color:#eaf5ef;margin:0;padding:16px}h1{margin:0 0 8px;color:#8be0a4}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}.card{background:#1b2923;border:1px solid #31453a;border-radius:16px;padding:16px}button{background:#77d49a;border:0;border-radius:10px;padding:12px;margin:4px;font-weight:bold}button.stop{background:#ff7777}img{width:100%;border-radius:12px;background:#000;min-height:100px}.pad{display:grid;grid-template-columns:repeat(3,1fr);max-width:240px;margin:auto}.pad button{height:55px}.muted{color:#b6c7bd}pre{white-space:pre-wrap;overflow-wrap:anywhere}
+</style></head><body><h1>AgriSentry</h1><p class="muted">Laptop-hosted control dashboard · Connect to ESP32 Wi-Fi first</p>
+<div class="grid">
+<div class="card"><h2>Camera</h2><button onclick="cam(1)">Stream ON</button><button onclick="cam(0)">Stream OFF</button><img id="cam" alt="Camera off"></div>
+<div class="card"><h2>Drive</h2><div class="pad"><span></span><button onclick="move(100,100)">▲</button><span></span><button onclick="move(-100,100)">◀</button><button class="stop" onclick="stop()">STOP</button><button onclick="move(100,-100)">▶</button><span></span><button onclick="move(-100,-100)">▼</button><span></span></div><p>Commands are sent to the ESP32. Keep rover lifted initially.</p></div>
+<div class="card"><h2>Pump</h2><button onclick="pump(1)">ON</button><button onclick="pump(0)">OFF</button></div>
+<div class="card"><h2>Autonomous AgroNav</h2><button onclick="nav(1)">Start row navigation</button><button class="stop" onclick="nav(0)">Stop navigation</button><p class="muted">CPU segmentation model required. Loss of confidence triggers motor stop.</p></div>
+<div class="card"><h2>Sensor status</h2><button onclick="refresh()">Refresh</button><pre id="status">Waiting...</pre></div>
+<div class="card"><h2>Plant disease analysis</h2><input type="file" id="file" accept="image/*"><button onclick="predict()">Analyze image</button><pre id="result"></pre></div>
+</div>
+<script>
+async function post(url,body={}){return fetch(url,{method:'POST',body:new URLSearchParams(body)})}
+function cam(on){post(on?'/camera/on':'/camera/off').then(()=>{document.getElementById('cam').src=on?'/stream?t='+Date.now():''})}
+function move(l,r){post('/drive',{left:l,right:r})}function stop(){post('/stop')}
+function pump(on){post('/pump',{on:on})}
+function nav(on){post(on?'/nav/start':'/nav/stop')}
+async function refresh(){try{let r=await fetch('/api/status');document.getElementById('status').textContent=await r.text()}catch(e){document.getElementById('status').textContent=e}}
+async function predict(){let f=document.getElementById('file').files[0];if(!f)return;let fd=new FormData();fd.append('image',f);let r=await fetch('/disease',{method:'POST',body:fd});document.getElementById('result').textContent=JSON.stringify(await r.json(),null,2)}
+setInterval(refresh,5000);refresh();
+</script></body></html>
